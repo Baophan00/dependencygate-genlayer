@@ -334,8 +334,9 @@ Raw evidence: [`evidence/source-parity.json`](evidence/source-parity.json).
 ## Deploy and reproduce
 
 Dependencies are pinned: `genlayer-js` **2.2.0**. Every deploy and every write
-uses `estimateTransactionFees` and passes `{distribution, feeValue}`. The fee
-preset is the one in the scripts:
+uses `estimateTransactionFees` and passes `{distribution, feeValue}`. The
+checked-in [`fee-profile.json`](fee-profile.json) pins the deploy row and a row
+for each write method, all with:
 
 ```
 leaderTimeunitsAllocation: 600
@@ -364,6 +365,7 @@ only addresses, public transactions and contract reads.
 | Evidence | File / link |
 | --- | --- |
 | Contract source | [contracts/dependency_gate.py](contracts/dependency_gate.py) |
+| Fee profile | [fee-profile.json](fee-profile.json) |
 | Direct tests | [tests/direct](https://github.com/Baophan00/dependencygate-genlayer/tree/main/tests/direct) |
 | Direct test log (40 passed) | [evidence/tests.log](evidence/tests.log) |
 | AST lint tests | [tests/direct/test_method_signature.py](tests/direct/test_method_signature.py) |

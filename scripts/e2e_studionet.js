@@ -20,6 +20,7 @@ const {
   generatePrivateKey,
 } = require("genlayer-js");
 const { studionet } = require("genlayer-js/chains");
+const FEE_PROFILE = require("../fee-profile.json");
 
 const ADDRESS = process.argv[2];
 if (!ADDRESS || !/^0x[0-9a-fA-F]{40}$/.test(ADDRESS)) {
@@ -30,15 +31,19 @@ if (!ADDRESS || !/^0x[0-9a-fA-F]{40}$/.test(ADDRESS)) {
 const ROOT = path.resolve(__dirname, "..");
 const KEYFILE = path.join(__dirname, ".dependencygate-keys.json");
 const EVIDENCE = path.join(ROOT, "evidence", "e2e.json");
-const FEE_PARAMS = {
-  leaderTimeunitsAllocation: 600n,
-  validatorTimeunitsAllocation: 600n,
-  executionBudgetPerRound: 20000000000000000n,
-  totalMessageFees: 0n,
-  appealRounds: 0n,
-  rotations: [0n],
-};
 const RUN = Date.now().toString(36);
+
+function feeParams(functionName) {
+  const row = (FEE_PROFILE.methods && FEE_PROFILE.methods[functionName]) || FEE_PROFILE.deploy;
+  return {
+    leaderTimeunitsAllocation: BigInt(row.leaderTimeunitsAllocation),
+    validatorTimeunitsAllocation: BigInt(row.validatorTimeunitsAllocation),
+    executionBudgetPerRound: BigInt(row.executionBudgetPerRound),
+    totalMessageFees: BigInt(row.totalMessageFees || "0"),
+    appealRounds: 0n,
+    rotations: [0n],
+  };
+}
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -118,7 +123,7 @@ function readJsonFile(file) {
 
   async function write(functionName, args, label) {
     const estimate = await withRetry(
-      () => client.estimateTransactionFees(FEE_PARAMS),
+      () => client.estimateTransactionFees(feeParams(functionName)),
       `${label} fee estimate`
     );
     const fees = { distribution: estimate.distribution, feeValue: estimate.feeValue };

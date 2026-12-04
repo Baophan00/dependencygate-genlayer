@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "network": "studionet",
+  "deploy": {
+    "leaderTimeunitsAllocation": "600",
+    "validatorTimeunitsAllocation": "600",
+    "executionBudgetPerRound": "20000000000000000",
+    "totalMessageFees": "0",
+    "rotationsPerRound": "1"
+  },
+  "methods": {
+    "register_project": {
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600",
+      "executionBudgetPerRound": "20000000000000000",
+      "totalMessageFees": "0",
+      "rotationsPerRound": "1"
+    },
+    "set_active": {
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600",
+      "executionBudgetPerRound": "20000000000000000",
+      "totalMessageFees": "0",
+      "rotationsPerRound": "1"
+    },
+    "start_scan": {
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600",
+      "executionBudgetPerRound": "20000000000000000",
+      "totalMessageFees": "0",
+      "rotationsPerRound": "1"
+    },
+    "run_scan": {
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600",
+      "executionBudgetPerRound": "20000000000000000",
+      "totalMessageFees": "0",
+      "rotationsPerRound": "1"
+    },
+    "waive": {
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600",
+      "executionBudgetPerRound": "20000000000000000",
+      "totalMessageFees": "0",
+      "rotationsPerRound": "1"
+    }
+  }
+}

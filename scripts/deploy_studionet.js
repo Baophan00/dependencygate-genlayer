@@ -18,18 +18,23 @@ const {
   generatePrivateKey,
 } = require("genlayer-js");
 const { studionet } = require("genlayer-js/chains");
+const FEE_PROFILE = require("../fee-profile.json");
 
 const ROOT = path.resolve(__dirname, "..");
 const KEYFILE = path.join(__dirname, ".dependencygate-keys.json");
 const EVIDENCE = path.join(ROOT, "evidence", "deploy.json");
-const FEE_PARAMS = {
-  leaderTimeunitsAllocation: 600n,
-  validatorTimeunitsAllocation: 600n,
-  executionBudgetPerRound: 20000000000000000n,
-  totalMessageFees: 0n,
-  appealRounds: 0n,
-  rotations: [0n],
-};
+
+function feeParams() {
+  const row = FEE_PROFILE.deploy;
+  return {
+    leaderTimeunitsAllocation: BigInt(row.leaderTimeunitsAllocation),
+    validatorTimeunitsAllocation: BigInt(row.validatorTimeunitsAllocation),
+    executionBudgetPerRound: BigInt(row.executionBudgetPerRound),
+    totalMessageFees: BigInt(row.totalMessageFees || "0"),
+    appealRounds: 0n,
+    rotations: [0n],
+  };
+}
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -102,7 +107,7 @@ function sha256(file) {
   await withRetry(() => client.initializeConsensusSmartContract(), "consensus");
 
   const estimate = await withRetry(
-    () => client.estimateTransactionFees(FEE_PARAMS),
+    () => client.estimateTransactionFees(feeParams()),
     "fee estimate"
   );
   console.log("fee estimate", String(estimate.feeValue));
