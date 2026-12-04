@@ -363,6 +363,7 @@ only addresses, public transactions and contract reads.
 | Deploy log | [evidence/deploy.log](evidence/deploy.log) |
 | Live e2e (5 writes, 2 consensus rounds) | [evidence/e2e.json](evidence/e2e.json) |
 | Live e2e log (every hash and readback) | [evidence/e2e.log](evidence/e2e.log) |
+| Independent explorer audit (6/6 FINALIZED) | [evidence/explorer-audit.json](evidence/explorer-audit.json) |
 | Source parity | [evidence/source-parity.json](evidence/source-parity.json) |
 | Deploy explorer | <https://explorer-studio.genlayer.com/tx/0xa56fa899ae9f35d77f5eaaa8fc5946c765dc1600aa0cd61f3b30e3282391311f> |
 | Contract explorer | <https://explorer-studio.genlayer.com/address/0x1186B25395989334489759d8CA51e31088F2D55a> |
