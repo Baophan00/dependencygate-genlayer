@@ -357,7 +357,7 @@ only addresses, public transactions and contract reads.
 | Evidence | File / link |
 | --- | --- |
 | Contract source | [contracts/dependency_gate.py](contracts/dependency_gate.py) |
-| Direct tests | [tests/direct](tests/direct) |
+| Direct tests | [tests/direct](https://github.com/Baophan00/dependencygate-genlayer/tree/main/tests/direct) |
 | AST lint tests | [tests/direct/test_method_signature.py](tests/direct/test_method_signature.py) |
 | Deploy receipt + readback | [evidence/deploy.json](evidence/deploy.json) |
 | Deploy log | [evidence/deploy.log](evidence/deploy.log) |
