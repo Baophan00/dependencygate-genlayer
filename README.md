@@ -274,7 +274,7 @@ env -u PYTHONPATH -u VIRTUAL_ENV -u PYTHONHOME \
 Result:
 
 ```
-40 passed in 0.81s
+40 passed
 ```
 
 Covered:
@@ -358,6 +358,7 @@ only addresses, public transactions and contract reads.
 | --- | --- |
 | Contract source | [contracts/dependency_gate.py](contracts/dependency_gate.py) |
 | Direct tests | [tests/direct](https://github.com/Baophan00/dependencygate-genlayer/tree/main/tests/direct) |
+| Direct test log (40 passed) | [evidence/tests.log](evidence/tests.log) |
 | AST lint tests | [tests/direct/test_method_signature.py](tests/direct/test_method_signature.py) |
 | Deploy receipt + readback | [evidence/deploy.json](evidence/deploy.json) |
 | Deploy log | [evidence/deploy.log](evidence/deploy.log) |
