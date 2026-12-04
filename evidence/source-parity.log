@@ -5,12 +5,24 @@
   "contract": "0x1186B25395989334489759d8CA51e31088F2D55a",
   "command": "genlayer code 0x1186B25395989334489759d8CA51e31088F2D55a --rpc https://studio.genlayer.com/api",
   "strip": "drop leading blank lines and the single `Result:` marker, then trailing newlines",
+  "cli": {
+    "equal": true,
+    "localSha256": "3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6",
+    "remoteSha256": "3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6",
+    "localChars": 24390,
+    "remoteChars": 24390
+  },
+  "explorer": {
+    "endpoint": "https://explorer-studio.genlayer.com/api/transactions?address=0x1186B25395989334489759d8CA51e31088F2D55a&limit=50",
+    "checked": true,
+    "deployTx": "0xa56fa899ae9f35d77f5eaaa8fc5946c765dc1600aa0cd61f3b30e3282391311f",
+    "equal": true,
+    "sha256": "57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf",
+    "chars": 24391,
+    "localRawSha256": "57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf",
+    "localRawChars": 24391
+  },
   "equal": true,
-  "localRawSha256": "57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf",
-  "localSha256": "3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6",
-  "remoteSha256": "3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6",
-  "localChars": 24390,
-  "remoteChars": 24390,
-  "checkedAt": "2026-12-04T10:59:06.663Z"
+  "checkedAt": "2026-12-04T11:02:45.542Z"
 }
 SOURCE PARITY OK

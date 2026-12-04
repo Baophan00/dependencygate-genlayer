@@ -170,13 +170,14 @@ function readJsonFile(file) {
 
   const before = await read("stats");
   console.log("stats before", JSON.stringify(before));
+  const projectId = String(Number(before.projects) + 1);
 
   const registerTx = await write(
     "register_project",
     ["DependencyGate e2e " + RUN, "MIT", '["MIT"]', "[]"],
     "register_project"
   );
-  const project = await read("get_project", ["1"]);
+  const project = await read("get_project", [projectId]);
   console.log("  project", JSON.stringify(project));
   if (project.owner.toLowerCase() !== account.address.toLowerCase()) {
     throw new Error("project owner does not match the signing account");
@@ -188,7 +189,7 @@ function readJsonFile(file) {
   const cleanScanId = `lodash-clean-${RUN}`;
   const cleanStartTx = await write(
     "start_scan",
-    ["1", cleanScanId, JSON.stringify([{ name: "lodash" }])],
+    [projectId, cleanScanId, JSON.stringify([{ name: "lodash" }])],
     `start_scan ${cleanScanId}`
   );
   const cleanPending = await read("get_scan", [cleanScanId]);
@@ -199,7 +200,7 @@ function readJsonFile(file) {
   const cleanRunTx = await write("run_scan", [cleanScanId], `run_scan ${cleanScanId}`);
   const cleanScan = await read("get_scan", [cleanScanId]);
   const cleanFindings = await read("findings_of", [cleanScanId]);
-  const clearAfterClean = await read("is_clear", ["1"]);
+  const clearAfterClean = await read("is_clear", [projectId]);
   console.log("  clean scan", JSON.stringify(cleanScan));
   console.log("  clean findings", JSON.stringify(cleanFindings));
   console.log("  is_clear after clean", clearAfterClean);
@@ -213,7 +214,7 @@ function readJsonFile(file) {
   const blockedScanId = `rxjs-blocked-${RUN}`;
   const blockedStartTx = await write(
     "start_scan",
-    ["1", blockedScanId, JSON.stringify([{ name: "rxjs" }])],
+    [projectId, blockedScanId, JSON.stringify([{ name: "rxjs" }])],
     `start_scan ${blockedScanId}`
   );
   const blockedPending = await read("get_scan", [blockedScanId]);
@@ -223,7 +224,7 @@ function readJsonFile(file) {
   const blockedRunTx = await write("run_scan", [blockedScanId], `run_scan ${blockedScanId}`);
   const blockedScan = await read("get_scan", [blockedScanId]);
   const blockedFindings = await read("findings_of", [blockedScanId]);
-  const clearAfterBlocked = await read("is_clear", ["1"]);
+  const clearAfterBlocked = await read("is_clear", [projectId]);
   console.log("  blocked scan", JSON.stringify(blockedScan));
   console.log("  blocked findings", JSON.stringify(blockedFindings));
   console.log("  is_clear after blocked", clearAfterBlocked);
@@ -244,7 +245,7 @@ function readJsonFile(file) {
   }
 
   const after = await read("stats");
-  const finalProject = await read("get_project", ["1"]);
+  const finalProject = await read("get_project", [projectId]);
   console.log("stats after", JSON.stringify(after));
   console.log("final project", JSON.stringify(finalProject));
 

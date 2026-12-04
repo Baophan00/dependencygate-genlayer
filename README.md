@@ -16,7 +16,7 @@ Contract-only submission: there is no frontend, logo or tag set.
 | Explorer | <https://explorer-studio.genlayer.com/address/0x1186B25395989334489759d8CA51e31088F2D55a> |
 | Source | [`contracts/dependency_gate.py`](contracts/dependency_gate.py) |
 | Direct tests | **40 passed** (33 behaviour, 7 AST) |
-| Source parity | **equal**, 24,390 chars, sha256 `3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6` |
+| Source parity | **equal** on both reads: CLI 24,390 chars sha256 `3492551a…896cf6`; explorer raw source 24,391 chars sha256 `57f154e7…9b0caf` |
 
 ## What it does
 
@@ -154,8 +154,8 @@ Scan:      pending -- run_scan: all clean ----------------> clean
                      -- run_scan: any blocked ------------> blocked
                      -- fetch/JSON/license error --------> pending (no write)
 
-Waiver:    stored until expires_at; evaluated against now on every scan/read.
-           Expiry does not delete the row; it stops applying.
+Waiver:    stored until expires_at; evaluated at scan time against now.
+           Expiry does not delete the row; it stops applying to later scans.
 ```
 
 `is_clear` is derived, never stored as a boolean: active project, a non-zero
@@ -311,16 +311,23 @@ node scripts/source_parity.js 0x1186B25395989334489759d8CA51e31088F2D55a
 
 ```
 equal: true
-localSha256:  3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6
-remoteSha256: 3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6
-localChars: 24390
-remoteChars: 24390
+cli.equal: true
+cli.localSha256:  3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6
+cli.remoteSha256: 3492551a7d5bdf44d0431922a8ba6f7e97fc9e215fb4556734ca8032cb896cf6
+cli.localChars: 24390
+cli.remoteChars: 24390
+
+explorer.equal: true
+explorer.sha256: 57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf
+explorer.chars: 24391
 ```
 
-The raw file with its trailing newline hashes to
-`57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf`, which is
-what the deploy script recorded. The parity comparison strips trailing
-newlines on both sides; the 24,390 source characters are identical.
+The raw committed file, including its trailing newline, is exactly the
+base64-decoded `data.contract_code` from the deploy transaction: 24,391 chars,
+sha256 `57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf`.
+The CLI comparison strips trailing newlines on both sides; the remaining 24,390
+source characters are identical. The deploy script recorded the same raw file
+hash.
 
 Raw evidence: [`evidence/source-parity.json`](evidence/source-parity.json).
 
