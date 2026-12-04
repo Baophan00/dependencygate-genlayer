@@ -1,0 +1,13 @@
+deployer 0xeF78402d3E997bF144A8c350a6A1aE89dc2C9644
+network Genlayer Studio Network 61999
+source sha256 57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf
+[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.
+fee estimate 20000000000008470
+deploy tx 0xa56fa899ae9f35d77f5eaaa8fc5946c765dc1600aa0cd61f3b30e3282391311f
+waitForTransactionReceipt({ status }) is deprecated; use waitUntil: 'decided' or waitUntil: 'finalized' instead.
+leader execution_result SUCCESS
+status FINALIZED result MAJORITY_AGREE
+contract 0x1186B25395989334489759d8CA51e31088F2D55a
+stats {"blocked":0,"clean":0,"clear_projects":0,"needs_review":0,"pending":0,"projects":0,"scans":0,"waivers":0}
+evidence /Users/baophan/genlayer-ic/dependencygate/evidence/deploy.json
+next: node scripts/e2e_studionet.js 0x1186B25395989334489759d8CA51e31088F2D55a

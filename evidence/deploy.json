@@ -1,0 +1,22 @@
+{
+  "contract": "0x1186B25395989334489759d8CA51e31088F2D55a",
+  "deployTx": "0xa56fa899ae9f35d77f5eaaa8fc5946c765dc1600aa0cd61f3b30e3282391311f",
+  "deployer": "0xeF78402d3E997bF144A8c350a6A1aE89dc2C9644",
+  "network": "Genlayer Studio Network",
+  "chainId": 61999,
+  "leaderExecutionResult": "SUCCESS",
+  "sourceSha256": "57f154e7d23cbc5e6c7f1b527a6221d84ce5ad203bb1ee53614f59cc509b0caf",
+  "stats": {
+    "blocked": 0,
+    "clean": 0,
+    "clear_projects": 0,
+    "needs_review": 0,
+    "pending": 0,
+    "projects": 0,
+    "scans": 0,
+    "waivers": 0
+  },
+  "deployedAt": "2026-12-04T10:53:44.981Z",
+  "explorer": "https://explorer-studio.genlayer.com/address/0x1186B25395989334489759d8CA51e31088F2D55a",
+  "deployExplorer": "https://explorer-studio.genlayer.com/tx/0xa56fa899ae9f35d77f5eaaa8fc5946c765dc1600aa0cd61f3b30e3282391311f"
+}

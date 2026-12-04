@@ -1,0 +1,139 @@
+{
+  "contract": "0x1186B25395989334489759d8CA51e31088F2D55a",
+  "owner": "0x8452E511E5B3FeEEEb99E278b4f9a3f0E340fa7e",
+  "run": "mx8v8nph",
+  "network": "Genlayer Studio Network",
+  "chainId": 61999,
+  "registeredAt": "2026-12-04T10:57:25.943Z",
+  "project": {
+    "active": true,
+    "allowed": [
+      "MIT"
+    ],
+    "clear_until": "0",
+    "created_at": "1796381631",
+    "denied": [],
+    "is_clear": false,
+    "last_clean_at": "0",
+    "license": "MIT",
+    "name": "DependencyGate e2e mx8v8nph",
+    "owner": "0x8452e511e5b3feeeeb99e278b4f9a3f0e340fa7e",
+    "project_id": "1",
+    "scan_count": "2"
+  },
+  "clean": {
+    "scanId": "lodash-clean-mx8v8nph",
+    "startTx": "0x2b3948f2883ae7154f13c20314d3e36408050ca5fa43a9121cadf3afd36429e8",
+    "runTx": "0xdf2ce8f20d214e9ed1efc1f7b4020526ea6c4b49bc746bcd50e3301acec1b6a8",
+    "scan": {
+      "created_at": "1796381671",
+      "error": "",
+      "findings": [
+        {
+          "license": "MIT",
+          "package": "lodash",
+          "reason": "license is allowed",
+          "status": "clean",
+          "version": "latest",
+          "waived": false,
+          "waiver_expires_at": "",
+          "waiver_reason": ""
+        }
+      ],
+      "findings_json": "[{\"license\":\"MIT\",\"package\":\"lodash\",\"reason\":\"license is allowed\",\"status\":\"clean\",\"version\":\"latest\",\"waived\":false,\"waiver_expires_at\":\"\",\"waiver_reason\":\"\"}]",
+      "finished_at": "1796381712",
+      "packages": [
+        {
+          "name": "lodash"
+        }
+      ],
+      "project_id": "1",
+      "scan_id": "lodash-clean-mx8v8nph",
+      "status": "clean"
+    },
+    "findings": [
+      {
+        "license": "MIT",
+        "package": "lodash",
+        "reason": "license is allowed",
+        "status": "clean",
+        "version": "latest",
+        "waived": false,
+        "waiver_expires_at": "",
+        "waiver_reason": ""
+      }
+    ],
+    "isClearAfter": true
+  },
+  "blocked": {
+    "scanId": "rxjs-blocked-mx8v8nph",
+    "startTx": "0xb4e774c4f7d38128c6ad31899c81d7a06d998b3fe5a00d6619b06065a312f20a",
+    "runTx": "0xc080a38725b267f9dc3688b1d62d4bdaaa576ebd79f7632bd4caebe862b11b43",
+    "scan": {
+      "created_at": "1796381759",
+      "error": "",
+      "findings": [
+        {
+          "license": "APACHE-2.0",
+          "package": "rxjs",
+          "reason": "license is not on the allowlist",
+          "status": "blocked",
+          "version": "latest",
+          "waived": false,
+          "waiver_expires_at": "",
+          "waiver_reason": ""
+        }
+      ],
+      "findings_json": "[{\"license\":\"APACHE-2.0\",\"package\":\"rxjs\",\"reason\":\"license is not on the allowlist\",\"status\":\"blocked\",\"version\":\"latest\",\"waived\":false,\"waiver_expires_at\":\"\",\"waiver_reason\":\"\"}]",
+      "finished_at": "1796381800",
+      "packages": [
+        {
+          "name": "rxjs"
+        }
+      ],
+      "project_id": "1",
+      "scan_id": "rxjs-blocked-mx8v8nph",
+      "status": "blocked"
+    },
+    "findings": [
+      {
+        "license": "APACHE-2.0",
+        "package": "rxjs",
+        "reason": "license is not on the allowlist",
+        "status": "blocked",
+        "version": "latest",
+        "waived": false,
+        "waiver_expires_at": "",
+        "waiver_reason": ""
+      }
+    ],
+    "isClearAfter": false
+  },
+  "transactions": {
+    "registerProject": "0x6b7970fccf4fa228d432712dc4bd3a7d697151aeeb8a9b5df613b2e4b6bc0339",
+    "startCleanScan": "0x2b3948f2883ae7154f13c20314d3e36408050ca5fa43a9121cadf3afd36429e8",
+    "runCleanScan": "0xdf2ce8f20d214e9ed1efc1f7b4020526ea6c4b49bc746bcd50e3301acec1b6a8",
+    "startBlockedScan": "0xb4e774c4f7d38128c6ad31899c81d7a06d998b3fe5a00d6619b06065a312f20a",
+    "runBlockedScan": "0xc080a38725b267f9dc3688b1d62d4bdaaa576ebd79f7632bd4caebe862b11b43"
+  },
+  "statsBefore": {
+    "blocked": 0,
+    "clean": 0,
+    "clear_projects": 0,
+    "needs_review": 0,
+    "pending": 0,
+    "projects": 0,
+    "scans": 0,
+    "waivers": 0
+  },
+  "statsAfter": {
+    "blocked": 1,
+    "clean": 1,
+    "clear_projects": 0,
+    "needs_review": 0,
+    "pending": 0,
+    "projects": 1,
+    "scans": 2,
+    "waivers": 0
+  }
+}

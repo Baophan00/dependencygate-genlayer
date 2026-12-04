@@ -1,0 +1,16 @@
+{
+  "name": "dependencygate-genlayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DependencyGate — an npm license-compliance gate for GenLayer Studio.",
+  "license": "MIT",
+  "scripts": {
+    "test": "python -m pytest tests/direct -q",
+    "deploy": "node scripts/deploy_studionet.js",
+    "e2e": "node scripts/e2e_studionet.js",
+    "parity": "node scripts/source_parity.js"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.0"
+  }
+}
